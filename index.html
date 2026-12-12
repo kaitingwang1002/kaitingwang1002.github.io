@@ -5,706 +5,130 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kaiting Wang's Personal Website | 王愷霆嘅個人網站 | 王恺霆的个人网页</title>
   <style>
-    /* -------------------------------------------------------------------------- */
     :root {
-      --bg-color: #08080a;                  /* 底色 */
-      --sidebar-bg: rgba(16, 16, 20, 0.82); /* 导航栏背景（支持毛玻璃透光） */
-      --card-bg: rgba(255, 255, 255, 0.025); /* 卡片背景 */
-      --card-bg-hover: rgba(255, 255, 255, 0.045);
-      
-      --text-main: #f4f4f5;                 /* 主文字 */
-      --text-muted: #a1a1aa;                /* 次要文字 */
-      --text-subtle: #71717a;               /* 辅助文字 */
-      
-      --accent-color: #3b82f6;              /* 蓝 */
-      --accent-hover: #60a5fa;
-      --accent-glow: rgba(59, 130, 246, 0.45);
-      
-      --border-color: rgba(255, 255, 255, 0.08); /* 微光边框 */
-      --border-hover: rgba(59, 130, 246, 0.38);
-      
-      --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", Roboto, Aptos, PMingLiU, sans-serif;
-      
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
+      --paper: #f7f5ef;
+      --ink: #201f1b;
+      --muted: #625f57;
+      --rule: #c9c5ba;
+      --red: #a43420;
+      --serif: Georgia, "Times New Roman", "Songti SC", SimSun, serif;
     }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 24px; }
     body {
-      margin: 0;
-      font-family: var(--font-family);
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      position: relative;
-      overflow-x: hidden;
+      width: min(90%, 1200px);
+      margin: auto;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      overflow-wrap: anywhere;
     }
-
-    /* -------------------------------------------------------------------------- */
-    /* 环境极光光晕与微纳点阵背景 (Ambient Matrix & Aurora Glow)                  */
-    /* -------------------------------------------------------------------------- */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
-      background-size: 24px 24px;
-      mask-image: radial-gradient(ellipse 85% 75% at 55% 20%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 55% 20%, #000 35%, transparent 100%);
-      pointer-events: none;
-      z-index: -2;
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      top: -160px;
-      left: 55%;
-      transform: translateX(-50%);
-      width: 780px;
-      height: 420px;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.14) 0%, rgba(6, 182, 212, 0.05) 45%, transparent 70%);
-      filter: blur(64px);
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    /* -------------------------------------------------------------------------- */
-    /* 错峰入场动效 (Staggered Entrance Choreography)                             */
-    /* -------------------------------------------------------------------------- */
-    @keyframes fadeUpIn {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    main > header,
-    main > .spotify-wrapper,
-    main > section,
-    main > footer {
-      animation: fadeUpIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    main > header { animation-delay: 0.02s; }
-    main > .spotify-wrapper { animation-delay: 0.06s; }
-    main > section:nth-of-type(1) { animation-delay: 0.10s; }
-    main > section:nth-of-type(2) { animation-delay: 0.14s; }
-    main > section:nth-of-type(3) { animation-delay: 0.18s; }
-    main > section:nth-of-type(4) { animation-delay: 0.22s; }
-    main > section:nth-of-type(5) { animation-delay: 0.26s; }
-    main > footer { animation-delay: 0.30s; }
-
-    /* Sidebar Navigation    */
-    /* -------------------------------------------------------------------------- */
-    .sidebar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 100vh;
-      width: 240px;
-      background-color: var(--sidebar-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      padding: 2.5rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      border-right: 1px solid var(--border-color);
-      z-index: 2100;
-      box-sizing: border-box;
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .sidebar-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-subtle);
-      margin-bottom: 0.85rem;
-      padding-left: 0.75rem;
-    }
-
-    .sidebar a {
-      position: relative;
-      color: var(--text-muted);
-      text-decoration: none;
-      padding: 0.7rem 1rem;
-      font-size: 0.92rem;
-      font-weight: 500;
-      border-radius: var(--radius-sm);
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, color 0.2s ease;
+    a { color: var(--red); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    a:hover { color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+    nav {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 3vw;
+      padding: 23px 0;
+      border-bottom: 1px solid;
+      font-size: 14px;
     }
-
-    /* 滚动追踪左侧发光胶囊指示条 */
-    .sidebar a::before {
-      content: "";
-      position: absolute;
-      left: 2px;
-      top: 22%;
-      bottom: 22%;
-      width: 3px;
-      border-radius: 3px;
-      background: var(--accent-color);
-      box-shadow: 0 0 10px var(--accent-glow);
-      opacity: 0;
-      transform: scaleY(0.2);
-      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    nav span, .photo-caption, time, footer {
+      font: 12px/1.5 "SFMono-Regular", Consolas, monospace;
+      color: var(--muted);
     }
-
-    .sidebar a:hover,
-    .sidebar a:focus-visible {
-      background-color: var(--card-bg-hover);
-      color: var(--text-main);
-      transform: translateX(4px);
-      outline: none;
-    }
-
-    .sidebar a.active-nav {
-      background-color: rgba(59, 130, 246, 0.1);
-      color: var(--text-main);
-      padding-left: 1.15rem;
-    }
-
-    .sidebar a.active-nav::before {
-      opacity: 1;
-      transform: scaleY(1);
-    }
-
-    .sidebar a:active {
-      transform: scale(0.97);
-    }
-
-    /* 主内容（Main Layout）                                                  */
-    /* -------------------------------------------------------------------------- */
-    main {
-      margin-left: 240px;
-      padding: 2.5rem 2.5rem 5rem 2.5rem;
-      max-width: 860px;
-    }
-
-    header {
-      margin-bottom: 2.5rem;
-    }
-
-    /* 相册卡片滚动与 3D 视差微倾斜 */
-    .photo-gallery {
-      width: 100%;
-      overflow-x: auto;
-      white-space: nowrap;
-      -webkit-overflow-scrolling: touch;
-      padding: 6px 2px 14px 2px;
-      margin-bottom: 2.25rem;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(255,255,255,0.15) transparent;
-      perspective: 1000px;
-    }
-
-    .photo-gallery::-webkit-scrollbar {
-      height: 6px;
-    }
-
-    .photo-gallery::-webkit-scrollbar-thumb {
-      background: rgba(255,255,255,0.15);
-      border-radius: 3px;
-    }
-
-    .photo-container {
-      position: relative;
-      display: inline-block;
-      vertical-align: top;
-      margin-right: 18px;
-      scroll-snap-align: start;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid var(--border-color);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
-      transform-style: preserve-3d;
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .photo-container:last-child {
-      margin-right: 0;
-    }
-
-    /* 相片表面动态光泽反射层 */
-    .photo-container::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-        rgba(255, 255, 255, 0.16),
-        transparent 60%
-      );
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      pointer-events: none;
-    }
-
-    .photo-container:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-hover);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 20px rgba(59, 130, 246, 0.12);
-    }
-
-    .photo-container:hover::after {
-      opacity: 1;
-    }
-
-    .photo-container img {
-      width: 290px;
-      height: 290px;
-      border-radius: var(--radius-lg);
-      object-fit: cover;
-      display: block;
-    }
-
-    .photo-caption {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      font-size: 11px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.9);
-      background: rgba(16, 16, 20, 0.75);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      padding: 4px 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      pointer-events: none;
-      z-index: 2;
-    }
-
+    nav span { margin-right: auto; text-transform: uppercase; letter-spacing: .09em; }
+    nav a, footer a { color: inherit; text-decoration: none; }
+    nav a:hover, footer a:hover, summary:hover { color: var(--red); }
     h1 {
-      font-size: 2.25rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin: 0 0 0.85rem 0;
-      background: linear-gradient(135deg, #ffffff 0%, #f4f4f5 60%, #93c5fd 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      color: var(--text-main);
-    }
-
-    header p {
-      font-size: 1.02rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    /* -------------------------------------------------------------------------- */
-    /* Spotify 控件原生格式（Native Format, No Wrapper Box）                    */
-    /* -------------------------------------------------------------------------- */
-    .spotify-wrapper {
-      margin: 2.25rem 0;
-      width: 100%;
-    }
-
-    .spotify-wrapper iframe {
-      width: 100%;
-      height: 298px;
-      border: 0;
-      display: block;
-      border-radius: 12px;
-    }
-
-    /* 章节与卡片样式（Sections & Uniform Card Styling）                        */
-    /* -------------------------------------------------------------------------- */
-    section {
-      margin-bottom: 3rem;
-    }
-
-    h2 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      margin-bottom: 1.25rem;
-      color: var(--text-main);
       display: flex;
-      align-items: center;
-      gap: 10px;
+      align-items: baseline;
+      gap: .22em;
+      margin: .18em 0 .29em;
+      font: normal min(13.5vw, 180px)/1 var(--serif);
+      letter-spacing: -.065em;
     }
-
-    h2::before {
-      content: "";
-      display: inline-block;
-      width: 4px;
-      height: 1.1em;
-      background: linear-gradient(180deg, var(--accent-color) 0%, #06b6d4 100%);
-      box-shadow: 0 0 10px rgba(59, 130, 246, 0.45);
-      border-radius: 2px;
+    h1 span { white-space: nowrap; }
+    h1 em { font-weight: normal; }
+    h1 small {
+      margin-left: auto;
+      color: var(--red);
+      font-size: .29em;
+      letter-spacing: .08em;
     }
-
-    /* 统一规范卡片 + 鼠标跟随聚光灯 (Cursor Spotlight) */
-    .card,
-    .contact-card-box {
-      background-color: var(--card-bg);
-      background-image: radial-gradient(
-        480px circle at var(--mouse-x, -600px) var(--mouse-y, -600px),
-        rgba(59, 130, 246, 0.11),
-        transparent 45%
-      );
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 1.35rem 1.6rem;
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, .796875fr);
+      gap: clamp(12px, 2vw, 30px);
     }
-
-    .card {
-      margin-bottom: 1.1rem;
+    .photo-container img { display: block; width: 100%; height: auto; }
+    .photo-caption { margin-top: 10px; }
+    .intro, section {
+      display: grid;
+      grid-template-columns: 30% minmax(0, 1fr);
+      column-gap: 4%;
     }
-
-    .card:hover,
-    .contact-card-box:hover {
-      background-color: var(--card-bg-hover);
-      border-color: var(--border-hover);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38), 0 0 20px rgba(59, 130, 246, 0.06);
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--text-main);
-      line-height: 1.68;
-    }
-
-    /* -------------------------------------------------------------------------- */
-    /* Education 发光时间轴串联 (Vertical Glowing Timeline Connector)             */
-    /* -------------------------------------------------------------------------- */
-    #education .card {
-      position: relative;
-      margin-left: 22px;
-    }
-
-    /* 时间轴连接线 */
-    #education .card::before {
-      content: "";
-      position: absolute;
-      left: -17px;
-      top: 0;
-      bottom: -1.2rem;
-      width: 2px;
-      background: linear-gradient(180deg, rgba(59, 130, 246, 0.5) 0%, rgba(59, 130, 246, 0.15) 100%);
-      pointer-events: none;
-    }
-
-    #education .card:last-of-type::before {
-      bottom: 50%;
-      background: linear-gradient(180deg, rgba(59, 130, 246, 0.45) 0%, transparent 100%);
-    }
-
-    /* 时间轴发光圆点 */
-    #education .card::after {
-      content: "";
-      position: absolute;
-      left: -21px;
-      top: 1.6rem;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--bg-color);
-      border: 2px solid var(--accent-color);
-      box-shadow: 0 0 10px var(--accent-glow);
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, box-shadow 0.25s ease;
-      pointer-events: none;
-    }
-
-    #education .card:hover::after {
-      background: var(--accent-color);
-      transform: scale(1.3);
-      box-shadow: 0 0 14px var(--accent-color);
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0.85rem 0;
-      flex-wrap: wrap;
-    }
-
-    .contact-item:first-child {
-      margin-top: 0;
-    }
-
-    .contact-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .contact-item img {
-      width: 18px;
-      height: 18px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    /* 链接样式 */
-    a {
-      color: var(--accent-color);
-      text-decoration: underline;
-      transition: color 0.2s ease, opacity 0.2s ease;
-    }
-
-    a:hover {
-      color: var(--accent-hover);
-      opacity: 0.9;
-    }
-
-    /* -------------------------------------------------------------------------- */
-    /* Chronology 折叠区域（支持聚光灯与时间脉络边框）                           */
-    /* -------------------------------------------------------------------------- */
-    .chronology-title {
-      text-align: center;
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--text-main);
-      background-color: var(--card-bg);
-      background-image: radial-gradient(
-        420px circle at var(--mouse-x, -600px) var(--mouse-y, -600px),
-        rgba(59, 130, 246, 0.12),
-        transparent 45%
-      );
-      border: 1px solid var(--border-color);
-      padding: 1.25rem;
-      border-radius: var(--radius-lg);
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .chronology-title::after {
-      content: "▾";
-      font-size: 1rem;
-      color: var(--accent-color);
-      transition: transform 0.25s ease;
-    }
-
-    .chronology-title.active::after {
-      transform: rotate(180deg);
-    }
-
-    .chronology-title:hover,
-    .chronology-title:focus-visible {
-      background-color: var(--card-bg-hover);
-      border-color: var(--border-hover);
-      color: var(--accent-color);
-      outline: none;
-    }
-
-    .chronology-title:active {
-      transform: scale(0.98);
-    }
-
-    .chronology-content {
-      display: none;
-      margin-top: 1rem;
-      padding: 1.6rem 1.6rem 1.6rem 2rem;
-      background: rgba(8, 8, 12, 0.65);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-color);
-      border-left: 3px solid var(--accent-color);
-      white-space: pre-wrap;
-      line-height: 1.75;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      opacity: 0;
-      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .chronology-content.show {
-      display: block;
-      opacity: 1;
-      animation: fadeUpIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    /* -------------------------------------------------------------------------- */
-    /* 页脚与辅助控件 (Footer & Fixed Controls)                                   */
-    /* -------------------------------------------------------------------------- */
-    footer {
-      text-align: center;
-      margin-top: 4rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border-color);
-    }
-
-    footer p {
-      font-size: 0.85rem;
-      color: var(--text-subtle);
-      margin: 0;
-    }
-
-    /* Hamburger 按钮 */
-    .hamburger {
-      display: none;
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      font-size: 1.5rem;
-      color: var(--text-main);
-      z-index: 2200;
-      cursor: pointer;
-      background: rgba(16, 16, 20, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      padding: 6px 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-color);
-      user-select: none;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
-      line-height: 1;
-    }
-
-    .hamburger:active {
-      transform: scale(0.92);
-    }
-
-    /* 回到顶部按钮 */
-    #back-to-top {
-      display: none;
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      background-color: var(--accent-color);
-      color: #ffffff;
-      border: none;
-      padding: 0.65rem 1.25rem;
-      border-radius: 30px;
-      cursor: pointer;
-      z-index: 1100;
-      font-weight: 600;
-      font-size: 0.9rem;
-      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    #back-to-top:hover {
-      transform: translateY(-3px);
-      background-color: var(--accent-hover);
-      box-shadow: 0 12px 28px rgba(59, 130, 246, 0.5);
-    }
-
-    #back-to-top:active {
-      transform: scale(0.95);
-    }
-
-    /* 移动端遮罩背景 */
-    .sidebar-overlay {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      z-index: 2050;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-    }
-
-    /* 移动端响应式适配 */
-    @media screen and (max-width: 768px) {
-      .sidebar {
-        transform: translateX(-100%);
-        width: 250px;
-        padding-top: 5rem;
-        background: rgba(16, 16, 20, 0.92);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-      }
-
-      .sidebar.show {
-        transform: translateX(0);
-      }
-
-      .sidebar-overlay.show {
-        display: block;
-        opacity: 1;
-      }
-
-      .hamburger {
-        display: block;
-      }
-
-      main {
-        margin-left: 0;
-        padding: 1.5rem 1.25rem 3rem 1.25rem;
-      }
-
-      .photo-container img {
-        width: 240px;
-        height: 240px;
-      }
-    }
-
-    /* 减弱动态效果无障碍适配 */
-    @media (prefers-reduced-motion: reduce) {
-      main > header,
-      main > .spotify-wrapper,
-      main > section,
-      main > footer,
-      .chronology-content.show {
-        animation: none;
-      }
+    .intro { margin: 56px 0 36px; }
+    .intro strong { font: normal clamp(24px, 2.4vw, 32px)/1.3 var(--serif); }
+    p { margin: 0; }
+    .intro p span { display: block; }
+    .intro p span + span { margin-top: 6px; }
+    iframe { width: 100%; height: 80px; display: block; border: 0; }
+    .spotify-wrapper { margin: 0 0 72px 34%; }
+    section, details, footer { border-top: 1px solid var(--ink); padding: 34px 0 66px; }
+    h2, summary { margin: 0; font: normal clamp(30px, 3.1vw, 42px)/1.1 var(--serif); letter-spacing: -.045em; }
+    h2 small, summary small { color: var(--red); font: 16px/1.5 var(--serif); letter-spacing: .1em; }
+    h2 small { display: block; margin-top: 10px; }
+    .card, .contact-card-box { grid-column: 2; }
+    .card + .card, .contact-item + .contact-item { border-top: 1px solid var(--rule); }
+    .card + .card { margin-top: 26px; padding-top: 26px; }
+    time { display: block; margin-bottom: 8px; color: var(--red); }
+    .card strong { display: block; font: normal 24px/1.28 var(--serif); margin: 5px 0 9px; }
+    #publications a { display: block; margin-top: 10px; font-size: 14px; }
+    .contact-item { padding: 12px 0; }
+    .contact-item:first-child { padding-top: 0; }
+    #honors li { list-style: none; padding: 0 0 14px; }
+    #honors ul { margin: 0; padding: 0; }
+    summary { cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; float: right; color: var(--red); }
+    details[open] summary::after { content: "−"; }
+    .chronology-content { white-space: pre-wrap; max-width: 70ch; margin: 32px auto; line-height: 2; }
+    footer { display: flex; justify-content: space-between; padding-bottom: 36px; }
+    @media (max-width: 760px) {
+      nav { flex-wrap: wrap; gap: 8px 16px; font-size: 13px; padding: 16px 0; }
+      nav span { width: 100%; }
+      h1 { margin: .45em 0; }
+      .photo-caption { font-size: 10px; }
+      .intro, section { display: block; }
+      .intro { margin: 32px 0 22px; }
+      .intro strong { display: block; margin-bottom: 16px; }
+      .spotify-wrapper { margin: 0 0 44px; }
+      section, details { padding: 24px 0 40px; }
+      h2 { margin-bottom: 26px; }
+      h2 small { display: inline; }
+      .card strong { font-size: 22px; }
+      summary { font-size: 23px; }
+      footer { gap: 12px; }
+      footer a { white-space: nowrap; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Hamburger 按钮 -->
-  <div class="hamburger" role="button" aria-label="Toggle navigation menu" onclick="toggleMobileMenu()">☰</div>
-
-  <!-- 移动端遮罩背景 -->
-  <div class="sidebar-overlay" onclick="toggleMobileMenu()"></div>
-
-  <!-- 回到顶部按钮 -->
-  <button id="back-to-top" onclick="scrollToTop()">↑ Top</button>
-  
-  <!-- 侧边导航栏 -->
-  <nav class="sidebar">
-    <div class="sidebar-label">Navigation</div>
-    <a href="#education" onclick="closeMobileMenu()">Education</a>
-    <a href="#contact" onclick="closeMobileMenu()">Contact</a>
-    <a href="#publications" onclick="closeMobileMenu()">Publications</a>
-    <a href="#honors" onclick="closeMobileMenu()">Honors & Awards</a>
+  <nav id="top">
+    <span>Navigation</span>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+    <a href="#publications">Publications</a>
+    <a href="#honors">Honors & Awards</a>
   </nav>
-
-  <!-- 主内容区域 -->
   <main>
     <header>
+      <h1><span>Kaiting <em>Wang</em></span> <small>王恺霆</small></h1>
       <div class="photo-gallery">
         <div class="photo-container">
-          <img src="photodalian.jpg" alt="Kaiting Wang">
+          <img width="1170" height="780" src="photodalian.jpg" alt="Kaiting Wang">
           <div class="photo-caption">Dalian, China · April 2024</div>
         </div>
 
@@ -714,72 +138,69 @@
           <div class="photo-caption">Seoul, Korea · January 2025</div>
         </div>
         -->
-        
+
         <div class="photo-container">
-          <img src="phototoronto.jpg" alt="Kaiting Wang">
+          <img width="2448" height="3072" src="phototoronto.jpg" alt="Kaiting Wang">
           <div class="photo-caption">Toronto, Canada · December 2025</div>
         </div>
       </div>
-      
-      <h1>Kaiting Wang 王恺霆</h1>
-      <p>Hello 哈囉 您好<br>
-      This is the Personal Website of Kaiting Wang. 呢個係王愷霆嘅個人網站嚟㗎。这是王恺霆的个人网页。<br>
-      Fancy meeting you here! 好開心你嚟到呢度！很高兴你来到这里！</p>
+
+      <div class="intro">
+        <strong>Hello 哈囉 您好</strong>
+        <p><span>This is the Personal Website of Kaiting Wang. 呢個係王愷霆嘅個人網站嚟㗎。这是王恺霆的个人网页。</span> <span>Fancy meeting you here! 好開心你嚟到呢度！很高兴你来到这里！</span></p>
+      </div>
     </header>
 
     <!-- Spotify -->
     <div class="spotify-wrapper">
-      <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3qFJpsQaOGkea5MLxbk9Jc?utm_source=generator&theme=0" width="98%" height="298" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <iframe title="Spotify" src="https://open.spotify.com/embed/track/3qFJpsQaOGkea5MLxbk9Jc?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
     </div>
-    
+
     <section id="education">
-      <h2>Education 教育背景</h2>
+      <h2>Education <small>教育背景</small></h2>
       <div class="card">
-        <p>2020.09 – 2024.06<br>
-        China University of Petroleum-Beijing, China<br>
+        <p><time>2020.09 – 2024.06</time> <strong>China University of Petroleum-Beijing, China</strong>
         Bachelor of Engineering (BEng) in Machine Design, Manufacturing and Automation</p>
       </div>
 
       <div class="card">
-        <p>2024.08 – 2025.11<br>
-        City University of Hong Kong (CityU), Hong Kong<br>
+        <p><time>2024.08 – 2025.11</time> <strong>City University of Hong Kong (CityU), Hong Kong</strong>
         Master of Science (MSc) in Mechanical Engineering with Distinction<br>
         Research direction: Supercapacitors, Two-dimensional Materials, MXenes.</p>
       </div>
 
       <div class="card">
-        <p>2025.09 – 2029<br>
-        Western University (The University of Western Ontario), Canada<br>
+        <p><time>2025.09 – 2029</time> <strong>Western University (The University of Western Ontario), Canada</strong>
         Doctor of Philosophy (PhD) Student in Mechanical and Materials Engineering<br>
         Research direction: Development of Micro and Nano-structured Electrode Materials for Smart Textile Applications.</p>
       </div>
     </section>
 
     <section id="contact">
-      <h2>Contact 联络资料</h2>
+      <h2>Contact <small>联络资料</small></h2>
       <div class="contact-card-box">
         <div class="contact-item">
-          <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="email">
+
           <a href="mailto:kai-ting.wang@outlook.com">kai-ting.wang@outlook.com</a>
         </div>
-          
+
         <div class="contact-item">
-          <img src="https://res.wx.qq.com/a/wx_fed/assets/res/NTI4MWU5.ico" alt="WeChat">
+
           <span>WeChat 微信 ID: wktwkt123</span>
         </div>
 
         <div class="contact-item">
-          <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" style="width:16px; height:16px;">
+
           Instagram: <a href="https://www.instagram.com/kitty_exodus?igsh=OTZhOHdkc3Q2aXBo&utm_source=qr" target="_blank" rel="noopener noreferrer">kitty_exodus</a>
         </div>
 
         <div class="contact-item">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn" style="width:16px; height:16px;">
+
           <a href="https://www.linkedin.com/in/kaiting-wang-417088344" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
-          
+
         <div class="contact-item">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Google_Scholar_logo.svg" alt="Google Scholar" style="width:16px; height:16px;">
+
           <span>Google Scholar</span>
           <a href="https://scholar.google.com.hk/citations?user=wmP9ShkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Profile</a>
         </div>
@@ -789,11 +210,8 @@
           <a id="cy-effective-orcid-url"
              href="https://orcid.org/0009-0003-2399-0844"
              target="orcid.widget"
-             rel="me noopener noreferrer"
-             style="display:inline-flex;align-items:center;gap:4px;vertical-align:middle;">
-             <img src="https://orcid.org/sites/default/files/images/orcid_16x16.png"
-                  style="width:0.8em;height:0.8em;"
-                  alt="ORCID iD icon"/>
+             rel="me noopener noreferrer">
+
              https://orcid.org/0009-0003-2399-0844
           </a>
         </div>
@@ -805,43 +223,43 @@
     </section>
 
     <section id="publications">
-      <h2>Publications 学术著作</h2>
+      <h2>Publications <small>学术著作</small></h2>
       <div class="card">
-        <p>Wang, K., Hussain, I., Singh, K., & Zhang, K. (2025). Fabrication of MXene films through various techniques: a mini review. Nanoscale, 17(26), 15676-15689.
+        <p>Wang, K., Hussain, I., Singh, K., & Zhang, K. (2025). <strong>Fabrication of MXene films through various techniques: a mini review.</strong> Nanoscale, 17(26), 15676-15689.
         <a href="https://doi.org/10.1039/D5NR01272D" target="_blank" rel="noopener noreferrer">https://doi.org/10.1039/D5NR01272D</a></p>
       </div>
 
       <div class="card">
-        <p>Hussain, I., Tamang, T. L., Islam, M. N., Wang, K., Singh, K., Baek, K. H., ... & Zhang, K. (2026). Stretchable MXenes for Supercapacitors: A Review. The Chemical Record, 26(5), e202500199.
+        <p>Hussain, I., Tamang, T. L., Islam, M. N., Wang, K., Singh, K., Baek, K. H., ... & Zhang, K. (2026). <strong>Stretchable MXenes for Supercapacitors: A Review.</strong> The Chemical Record, 26(5), e202500199.
         <a href="https://doi.org/10.1002/tcr.202500199" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/tcr.202500199</a></p>
       </div>
 
       <div class="card">
-        <p>Wang, K., Qi, E., Song, X., Ghamarinia, M., Quiquero, D., Zhao, Y., & Shi, H. H. (2026). Zinc-Ion Batteries Beyond the Lab: Recent Progress on Cold-Climate Operation and Real-World Feasibility. ACS Applied Energy Materials, 9(7), 3664–3689.
+        <p>Wang, K., Qi, E., Song, X., Ghamarinia, M., Quiquero, D., Zhao, Y., & Shi, H. H. (2026). <strong>Zinc-Ion Batteries Beyond the Lab: Recent Progress on Cold-Climate Operation and Real-World Feasibility.</strong> ACS Applied Energy Materials, 9(7), 3664–3689.
         <a href="https://doi.org/10.1021/acsaem.5c03959" target="_blank" rel="noopener noreferrer">https://doi.org/10.1021/acsaem.5c03959</a></p>
       </div>
 
       <div class="card">
-        <p>Quiquero, D., Noroozi, R., Wang, K., Conliffe, R., & Shi, H. H. (2026). Evolving Beyond Nature: AI-Driven Rapid Advancements of Bio-Inspired Electronic Skin. ACS Applied Materials & Interfaces, 18(13), 18625-18657.
+        <p>Quiquero, D., Noroozi, R., Wang, K., Conliffe, R., & Shi, H. H. (2026). <strong>Evolving Beyond Nature: AI-Driven Rapid Advancements of Bio-Inspired Electronic Skin.</strong> ACS Applied Materials & Interfaces, 18(13), 18625-18657.
         <a href="https://doi.org/10.1021/acsami.5c24192" target="_blank" rel="noopener noreferrer">https://doi.org/10.1021/acsami.5c24192</a></p>
       </div>
     </section>
 
     <section id="honors">
-      <h2>Honors & Awards 荣誉及奖项</h2>
+      <h2>Honors & Awards <small>荣誉及奖项</small></h2>
       <div class="card">
-        <p style="text-align:center;">
-          China University of Petroleum-Beijing Merit Student & Scholarship, 2021, 2023.<br>
-          Provincial First Prize in the National College Student Financial Challenge, 2022.<br>
-          Prize in National “Jing Diao Cup” Graduation Design Competition, 2024.<br>
-          Be Invited to Global University Presidents & Leaders Summit, 2024.<br>
-          Dr. & Mrs. YEUNG Kin Man Scholarship ($100,000 HKD), 2025
-        </p>
+        <ul>
+          <li>China University of Petroleum-Beijing Merit Student & Scholarship, 2021, 2023.</li>
+          <li>Provincial First Prize in the National College Student Financial Challenge, 2022.</li>
+          <li>Prize in National “Jing Diao Cup” Graduation Design Competition, 2024.</li>
+          <li>Be Invited to Global University Presidents & Leaders Summit, 2024.</li>
+          <li>Dr. & Mrs. YEUNG Kin Man Scholarship ($100,000 HKD), 2025</li>
+        </ul>
       </div>
     </section>
 
-    <section>
-      <div class="chronology-title" id="chronology-toggle" role="button" tabindex="0" onclick="toggleChronology()" onkeydown="handleChronologyKey(event)">The Kaiting Wang Chronicle 年代记</div>
+    <details>
+      <summary>The Kaiting Wang Chronicle <small>年代记</small></summary>
       <div class="chronology-content" id="chronology-content">
 2001, Born
 On the evening of Tuesday, October 2nd (August 16th in the Chinese lunar calendar), a baby boy was born in Beijing, China.
@@ -853,7 +271,7 @@ In September, he entered Gonghua Central Primary School (巩华中心小学) in 
 He began attending Wenhui Middle School (北京市文汇中学) in Dongcheng District, Beijing. His homeroom teacher was Mrs. CHEN Jian.
 
 2017, Age 16
-He was admitted to Beijing No.5 High School (北京市第五中学). His homeroom teacher was Mr. YANG Zheng. 
+He was admitted to Beijing No.5 High School (北京市第五中学). His homeroom teacher was Mr. YANG Zheng.
 
 2020, Age 19
 He was admitted to China University of Petroleum-Beijing (中国石油大学（北京）). A year later, he chose his path in Machine Design, Manufacturing and Automation.
@@ -864,111 +282,15 @@ Guided by Distinguished Associate Professor WANG Tun, his undergraduate thesis t
 2025, Age 24
 He graduated from City University of Hong Kong with a Master of Science (MSc) in Mechanical Engineering with Distinction, honored by the Dr. & Mrs. Yeung Kin Man Scholarship. That fall, he enrolled at Western University (University of Western Ontario), London, ON, Canada, to pursue a PhD in Mechanical and Materials Engineering under the supervision of Prof. HaoTian Harvey Shi. His research focuses on the Development of 2D materials and smart architecture for sensing.
       </div>
-    </section>
+    </details>
 
     <footer>
       <p>
         Last Update: 8 Aug 2026<br>
         &copy; 2026 WANG Kaiting. All rights reserved.
       </p>
+      <a href="#top">↑ Top</a>
     </footer>
   </main>
-
-  <script>
-    // Chronology 折叠控制（标准 Class 切换修复版）
-    function toggleChronology() {
-      const chrono = document.getElementById('chronology-content');
-      const title = document.getElementById('chronology-toggle');
-      chrono.classList.toggle('show');
-      title.classList.toggle('active');
-    }
-
-    function handleChronologyKey(e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggleChronology();
-      }
-    }
-
-    // 移动端折叠菜单与遮罩层控制
-    function toggleMobileMenu() {
-      const sidebar = document.querySelector('.sidebar');
-      const overlay = document.querySelector('.sidebar-overlay');
-      sidebar.classList.toggle('show');
-      overlay.classList.toggle('show');
-    }
-
-    function closeMobileMenu() {
-      const sidebar = document.querySelector('.sidebar');
-      const overlay = document.querySelector('.sidebar-overlay');
-      sidebar.classList.remove('show');
-      overlay.classList.remove('show');
-    }
-
-    // 回到顶部按钮控制与侧边栏滚动追踪 (Scroll-Spy)
-    const backToTopBtn = document.getElementById('back-to-top');
-    const navLinks = document.querySelectorAll('.sidebar a[href^="#"]');
-    const trackedSections = Array.from(navLinks)
-      .map(link => document.querySelector(link.getAttribute('href')))
-      .filter(Boolean);
-
-    function updateScrollState() {
-      const scrollY = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
-      backToTopBtn.style.display = scrollY > 200 ? "block" : "none";
-
-      let currentId = trackedSections[0] ? trackedSections[0].id : "";
-      const triggerLine = scrollY + window.innerHeight * 0.28;
-      for (const sec of trackedSections) {
-        if (sec.offsetTop <= triggerLine) {
-          currentId = sec.id;
-        }
-      }
-      navLinks.forEach(link => {
-        const isMatch = link.getAttribute('href') === '#' + currentId;
-        link.classList.toggle('active-nav', isMatch);
-      });
-    }
-
-    window.addEventListener('scroll', updateScrollState, { passive: true });
-    window.addEventListener('load', updateScrollState);
-
-    function scrollToTop() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // 1. 卡片聚光灯鼠标跟随效果 (Cursor Spotlight)
-    const spotlightTargets = document.querySelectorAll('.card, .contact-card-box, .chronology-title');
-    spotlightTargets.forEach(el => {
-      el.addEventListener('mousemove', e => {
-        const rect = el.getBoundingClientRect();
-        el.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
-        el.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
-      });
-      el.addEventListener('mouseleave', () => {
-        el.style.removeProperty('--mouse-x');
-        el.style.removeProperty('--mouse-y');
-      });
-    });
-
-    // 2. 顶部相册微 3D 视差倾斜与光泽跟随 (3D Perspective Tilt)
-    const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (canHover) {
-      document.querySelectorAll('.photo-container').forEach(card => {
-        card.addEventListener('mousemove', e => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          const rotateY = ((x / rect.width) - 0.5) * 8;
-          const rotateX = (0.5 - (y / rect.height)) * 8;
-          card.style.setProperty('--spot-x', x + 'px');
-          card.style.setProperty('--spot-y', y + 'px');
-          card.style.transform = `translateY(-4px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = '';
-        });
-      });
-    }
-  </script>
 </body>
 </html>
