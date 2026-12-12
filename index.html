@@ -6,6 +6,7 @@ layout: null
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="format-detection" content="telephone=no">
   <title>Kaiting Wang's Personal Website | 王愷霆嘅個人網站 | 王恺霆的个人网页</title>
   <meta name="description" content="王恺霆的个人网页。">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -23,17 +24,44 @@ layout: null
 
   <meta name="color-scheme" content="light dark">
   <script src="theme.js"></script>
+  <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body id="top">
   <nav aria-label="Navigation">
-    <div class="nav-inner">
-      <a class="home" href="#top" aria-label="Back to top"><span>Navigation</span></a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-      <a href="#publications">Publications</a>
-      <a href="#honors">Honors &amp; Awards</a>
+    <div class="bar wrap">
+      <a class="home" href="#top" aria-label="Back to top" title="Back to top">
+        <img src="apple-touch-icon.png" width="48" height="48" alt="">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 15 16 5l10 10M16 5v22"/>
+        </svg>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="chapters" aria-expanded="false" hidden>
+        <span class="menu-label">Navigation</span> <span class="menu-symbol" aria-hidden="true"></span>
+      </button>
+      <div id="chapters">
+        <a href="#education">Education</a>
+        <a href="#publications">Publications</a>
+        <a href="#honors">Honors &amp; Awards</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <details class="music">
+        <summary>
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span>Apple Music</span>
+        </summary>
+        <div class="player">
+          <iframe
+            title="Kiri T — 至少做一件離譜的事 · Apple Music"
+            src="https://embed.music.apple.com/us/album/%E8%87%B3%E5%B0%91%E5%81%9A%E4%B8%80%E4%BB%B6%E9%9B%A2%E8%AD%9C%E7%9A%84%E4%BA%8B/1735659498?i=1735659500&amp;itscg=30200&amp;itsct=music_box_player&amp;ls=1&amp;app=music&amp;mttnsubad=1735659500&amp;theme=auto"
+            height="175" allow="autoplay; encrypted-media; fullscreen; clipboard-write"
+            sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
+            loading="lazy"></iframe>
+          <a href="https://music.apple.com/ca/song/1735659500" target="_blank" rel="noopener noreferrer">Apple Music</a>
+        </div>
+      </details>
       <label class="theme-picker" hidden>
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
           <g class="theme-auto">
@@ -54,14 +82,21 @@ layout: null
       </label>
     </div>
   </nav>
-  <main>
-    <header>
-      <h1><span>Kaiting <em>Wang</em></span> <small lang="zh-Hans">王恺霆</small></h1>
-      <div class="photo-gallery">
-        <div class="photo-container">
-          <img width="1170" height="780" src="photodalian.jpg" alt="Kaiting Wang">
-          <div class="photo-caption">Dalian, China<span class="separator"> · </span><span class="photo-date">April 2024</span></div>
-        </div>
+
+  <main class="wrap">
+    <header class="cover">
+      <h1>
+        <span>Kaiting</span>
+        <em>Wang</em>
+        <small lang="zh-Hans">王恺霆</small>
+      </h1>
+      <div class="portraits">
+        <figure class="dalian">
+          <a href="photodalian.jpg" aria-label="Enlarge Dalian photograph">
+            <img width="1170" height="780" src="photodalian.jpg" alt="Kaiting Wang">
+          </a>
+          <figcaption>Dalian, China<span> · </span><time datetime="2024-04">April 2024</time></figcaption>
+        </figure>
 
         <!--
         <div class="photo-container">
@@ -70,43 +105,63 @@ layout: null
         </div>
         -->
 
-        <div class="photo-container">
-          <img width="2448" height="3072" src="phototoronto.jpg" alt="Kaiting Wang">
-          <div class="photo-caption">Toronto, Canada<span class="separator"> · </span><span class="photo-date">December 2025</span></div>
-        </div>
+        <figure class="toronto">
+          <a href="phototoronto.jpg" aria-label="Enlarge Toronto photograph">
+            <img width="2448" height="3072" src="phototoronto.jpg" alt="Kaiting Wang" fetchpriority="high">
+          </a>
+          <figcaption>Toronto, Canada<span> · </span><time datetime="2025-12">December 2025</time></figcaption>
+        </figure>
       </div>
 
       <div class="intro">
-        <strong>Hello <span lang="zh-Hant">哈囉</span> <span lang="zh-Hans">您好</span></strong>
+        <strong><span>Hello</span> <span lang="zh-Hant">哈囉</span> <span lang="zh-Hans">您好</span></strong>
         <p><span>This is the Personal Website of Kaiting Wang. <span lang="yue-Hant">呢個係王愷霆嘅個人網站嚟㗎。</span><span lang="zh-Hans">这是王恺霆的个人网页。</span></span> <span>Fancy meeting you here! <span lang="yue-Hant">好開心你嚟到呢度！</span><span lang="zh-Hans">很高兴你来到这里！</span></span></p>
       </div>
     </header>
 
-    <div class="music">
-      <a href="https://music.apple.com/ca/song/1735659500" target="_blank" rel="noopener noreferrer">Apple Music</a>
-      <iframe
-        title="Kiri T — 至少做一件離譜的事 · Apple Music"
-        src="https://embed.music.apple.com/us/album/%E8%87%B3%E5%B0%91%E5%81%9A%E4%B8%80%E4%BB%B6%E9%9B%A2%E8%AD%9C%E7%9A%84%E4%BA%8B/1735659498?i=1735659500&amp;itscg=30200&amp;itsct=music_box_player&amp;ls=1&amp;app=music&amp;mttnsubad=1735659500&amp;theme=auto"
-        height="175" allow="autoplay; encrypted-media; fullscreen; clipboard-write"
-        sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
-        loading="lazy"></iframe>
-    </div>
-
-    <section id="education">
-      <h2>Education <small lang="zh-Hans">教育背景</small></h2>
-      <div>
+    <section id="education" class="chapter" aria-labelledby="education-title">
+      <h2 id="education-title">Education <small lang="zh-Hans">教育背景</small></h2>
+      <div class="records">
         {% for entry in site.data.education %}
-        <div class="card">
-          <p><span class="dates">{{ entry.dates | escape }}</span> <strong>{{ entry.school | escape }}</strong>
-          {{ entry.degree | escape }}{% if entry.research and entry.research != "" %}<br>
-          {{ entry.research | escape }}{% endif %}</p>
-        </div>
+        <article class="study">
+          <p class="dates">{{ entry.dates | escape }}</p>
+          <div>
+            <h3>{{ entry.school | escape }}</h3>
+            <p>{{ entry.degree | escape }}</p>
+            {% if entry.research and entry.research != "" %}
+            <p class="research">{{ entry.research | escape }}</p>
+            {% endif %}
+          </div>
+        </article>
         {% endfor %}
       </div>
     </section>
 
-    <section id="contact">
-      <h2>Contact <small lang="zh-Hans">联络资料</small></h2>
+    <section id="publications" class="chapter" aria-labelledby="papers-title">
+      <h2 id="papers-title">Publications <small lang="zh-Hans">学术著作</small></h2>
+      <div class="records">
+        {% for paper in site.data.publications %}
+        <article class="paper">
+          <h3>{{ paper.title | escape }}</h3>
+          <p>{{ paper.authors_and_year | escape }}</p>
+          <p class="journal">{{ paper.journal | escape }}</p>
+          <a class="doi" href="https://doi.org/{{ paper.doi | escape }}" target="_blank" rel="noopener noreferrer">https://doi.org/{{ paper.doi | escape }}</a>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="honors" class="chapter" aria-labelledby="honors-title">
+      <h2 id="honors-title">Honors &amp; Awards <small lang="zh-Hans">荣誉及奖项</small></h2>
+      <ul>
+        {% for award in site.data.honors %}
+        <li>{{ award | escape }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section id="contact" class="chapter" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact <small lang="zh-Hans">联络资料</small></h2>
       <!-- WeChat, LinkedIn, Google Scholar and ORCID paths from Simple Icons (CC0). -->
       <div class="contact-list">
         <div class="contact-item">
@@ -116,7 +171,16 @@ layout: null
 
         <div class="contact-item">
           {% include icons/wechat.svg %}
-          <div><span>WeChat 微信 ID: wktwkt123</span></div>
+          <div class="wechat">
+            <span>WeChat 微信 ID: <span id="wechat-id">wktwkt123</span></span>
+            <button class="copy" hidden type="button" aria-label="Copy WeChat ID">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="8" y="8" width="12" height="13" rx="2"/>
+                <path d="M5 16H3V3h12v2" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <span class="copy-status" role="status"></span>
+          </div>
         </div>
 
         <div class="contact-item">
@@ -139,7 +203,7 @@ layout: null
           <div><span>ORCID</span> <a class="research-id" id="cy-effective-orcid-url"
              href="https://orcid.org/0009-0003-2399-0844"
              target="orcid.widget"
-             rel="me noopener noreferrer">https://orcid.org/<wbr>0009-0003-2399-0844</a></div>
+             rel="me noopener noreferrer">https://orcid.org/<wbr><span>0009-0003-2399-0844</span></a></div>
         </div>
 
         <div class="contact-item">
@@ -149,34 +213,9 @@ layout: null
       </div>
     </section>
 
-    <section id="publications">
-      <h2>Publications <small lang="zh-Hans">学术著作</small></h2>
-      <div>
-        {% for paper in site.data.publications %}
-        <div class="card">
-          <p>{{ paper.authors_and_year | escape }} <strong>{{ paper.title | escape }}</strong> {{ paper.journal | escape }}
-          <a href="https://doi.org/{{ paper.doi | escape }}" target="_blank" rel="noopener noreferrer">https://doi.org/{{ paper.doi | escape }}</a></p>
-        </div>
-        {% endfor %}
-      </div>
-    </section>
-
-    <section id="honors">
-      <h2>Honors &amp; Awards <small lang="zh-Hans">荣誉及奖项</small></h2>
-      <div>
-        <div class="card">
-          <ul>
-            {% for award in site.data.honors %}
-            <li>{{ award | escape }}</li>
-            {% endfor %}
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <details>
+    <details class="chronicle">
       <summary><span>The Kaiting Wang Chronicle <small lang="zh-Hans">年代记</small></span></summary>
-      <dl class="chronology-content" id="chronology-content">
+      <dl id="chronology-content">
         {% for entry in site.data.chronicle %}
         <dt>{{ entry.heading | escape }}</dt>
         <dd>{{ entry.text | escape }}</dd>
@@ -192,5 +231,16 @@ layout: null
       <a href="#top">↑ Top</a>
     </footer>
   </main>
+
+  <dialog class="viewer" aria-label="Photographs">
+    <button type="button" class="close" aria-label="Close photograph" autofocus>×</button>
+    <figure>
+      <figcaption aria-live="polite"></figcaption>
+    </figure>
+    <div class="controls">
+      <button type="button" class="previous" aria-label="Previous photograph"></button>
+      <button type="button" class="next" aria-label="Next photograph"></button>
+    </div>
+  </dialog>
 </body>
 </html>
