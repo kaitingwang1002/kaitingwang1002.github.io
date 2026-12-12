@@ -1,287 +1,173 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kaiting Wang's Personal Website | 王愷霆嘅個人網站 | 王恺霆的个人网页</title>
-  <style>
-    :root {
-      --paper: #f7f5ef;
-      --ink: #201f1b;
-      --muted: #625f57;
-      --rule: #c9c5ba;
-      --red: #a43420;
-      --serif: Georgia, "Times New Roman", "Songti SC", SimSun, serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-padding-top: 24px; }
-    body {
-      width: min(90%, 1200px);
-      margin: auto;
-      background: var(--paper);
-      color: var(--ink);
-      font: 16px/1.65 "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
-      overflow-wrap: anywhere;
-    }
-    a { color: var(--red); text-underline-offset: 4px; text-decoration-thickness: 1px; }
-    a:hover { color: var(--ink); }
-    :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 3vw;
-      padding: 23px 0;
-      border-bottom: 1px solid;
-      font-size: 14px;
-    }
-    nav span, .photo-caption, time, footer {
-      font: 12px/1.5 "SFMono-Regular", Consolas, monospace;
-      color: var(--muted);
-    }
-    nav span { margin-right: auto; text-transform: uppercase; letter-spacing: .09em; }
-    nav a, footer a { color: inherit; text-decoration: none; }
-    nav a:hover, footer a:hover, summary:hover { color: var(--red); }
-    h1 {
-      display: flex;
-      align-items: baseline;
-      gap: .22em;
-      margin: .18em 0 .29em;
-      font: normal min(13.5vw, 180px)/1 var(--serif);
-      letter-spacing: -.065em;
-    }
-    h1 span { white-space: nowrap; }
-    h1 em { font-weight: normal; }
-    h1 small {
-      margin-left: auto;
-      color: var(--red);
-      font-size: .29em;
-      letter-spacing: .08em;
-    }
-    .photo-gallery {
-      display: grid;
-      grid-template-columns: minmax(0, 1.5fr) minmax(0, .796875fr);
-      gap: clamp(12px, 2vw, 30px);
-    }
-    .photo-container img { display: block; width: 100%; height: auto; }
-    .photo-caption { margin-top: 10px; }
-    .intro, section {
-      display: grid;
-      grid-template-columns: 30% minmax(0, 1fr);
-      column-gap: 4%;
-    }
-    .intro { margin: 56px 0 36px; }
-    .intro strong { font: normal clamp(24px, 2.4vw, 32px)/1.3 var(--serif); }
-    p { margin: 0; }
-    .intro p span { display: block; }
-    .intro p span + span { margin-top: 6px; }
-    iframe { width: 100%; height: 80px; display: block; border: 0; }
-    .spotify-wrapper { margin: 0 0 72px 34%; }
-    section, details, footer { border-top: 1px solid var(--ink); padding: 34px 0 66px; }
-    h2, summary { margin: 0; font: normal clamp(30px, 3.1vw, 42px)/1.1 var(--serif); letter-spacing: -.045em; }
-    h2 small, summary small { color: var(--red); font: 16px/1.5 var(--serif); letter-spacing: .1em; }
-    h2 small { display: block; margin-top: 10px; }
-    .card, .contact-card-box { grid-column: 2; }
-    .card + .card, .contact-item + .contact-item { border-top: 1px solid var(--rule); }
-    .card + .card { margin-top: 26px; padding-top: 26px; }
-    time { display: block; margin-bottom: 8px; color: var(--red); }
-    .card strong { display: block; font: normal 24px/1.28 var(--serif); margin: 5px 0 9px; }
-    #publications a { display: block; margin-top: 10px; font-size: 14px; }
-    .contact-item { padding: 12px 0; }
-    .contact-item:first-child { padding-top: 0; }
-    #honors li { list-style: none; padding: 0 0 14px; }
-    #honors ul { margin: 0; padding: 0; }
-    summary { cursor: pointer; list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; float: right; color: var(--red); }
-    details[open] summary::after { content: "−"; }
-    .chronology-content { white-space: pre-wrap; max-width: 70ch; margin: 32px auto; line-height: 2; }
-    footer { display: flex; justify-content: space-between; padding-bottom: 36px; }
-    @media (max-width: 760px) {
-      nav { flex-wrap: wrap; gap: 8px 16px; font-size: 13px; padding: 16px 0; }
-      nav span { width: 100%; }
-      h1 { margin: .45em 0; }
-      .photo-caption { font-size: 10px; }
-      .intro, section { display: block; }
-      .intro { margin: 32px 0 22px; }
-      .intro strong { display: block; margin-bottom: 16px; }
-      .spotify-wrapper { margin: 0 0 44px; }
-      section, details { padding: 24px 0 40px; }
-      h2 { margin-bottom: 26px; }
-      h2 small { display: inline; }
-      .card strong { font-size: 22px; }
-      summary { font-size: 23px; }
-      footer { gap: 12px; }
-      footer a { white-space: nowrap; }
-    }
-  </style>
+  <meta name="color-scheme" content="light dark">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-<body>
-  <nav id="top">
-    <span>Navigation</span>
-    <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
-    <a href="#publications">Publications</a>
-    <a href="#honors">Honors & Awards</a>
+<body id="top">
+  <nav aria-label="Navigation">
+    <div class="nav-inner">
+      <a class="home" href="#top" aria-label="Back to top"><span>Navigation</span></a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <a href="#publications">Publications</a>
+      <a href="#honors">Honors &amp; Awards</a>
+      <label class="theme-picker" hidden>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <g class="theme-auto">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/>
+          </g>
+          <g class="theme-light" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.5"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+          </g>
+          <path class="theme-dark" d="M20.8 14.7A9.2 9.2 0 0 1 9.3 3.2a9.2 9.2 0 1 0 11.5 11.5Z"/>
+        </svg>
+        <select aria-label="Color theme" autocomplete="off">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </div>
   </nav>
   <main>
     <header>
-      <h1><span>Kaiting <em>Wang</em></span> <small>王恺霆</small></h1>
+      <h1><span>Kaiting <em>Wang</em></span> <small lang="zh-Hans">王恺霆</small></h1>
       <div class="photo-gallery">
         <div class="photo-container">
           <img width="1170" height="780" src="photodalian.jpg" alt="Kaiting Wang">
-          <div class="photo-caption">Dalian, China · April 2024</div>
+          <div class="photo-caption">Dalian, China<span class="separator"> · </span><span class="photo-date">April 2024</span></div>
         </div>
 
         <!--
         <div class="photo-container">
           <img src="photoseoul.jpg" alt="Kaiting Wang">
-          <div class="photo-caption">Seoul, Korea · January 2025</div>
+          <div class="photo-caption">Seoul, Korea<span class="separator"> · </span><span class="photo-date">January 2025</span></div>
         </div>
         -->
 
         <div class="photo-container">
           <img width="2448" height="3072" src="phototoronto.jpg" alt="Kaiting Wang">
-          <div class="photo-caption">Toronto, Canada · December 2025</div>
+          <div class="photo-caption">Toronto, Canada<span class="separator"> · </span><span class="photo-date">December 2025</span></div>
         </div>
       </div>
 
       <div class="intro">
-        <strong>Hello 哈囉 您好</strong>
-        <p><span>This is the Personal Website of Kaiting Wang. 呢個係王愷霆嘅個人網站嚟㗎。这是王恺霆的个人网页。</span> <span>Fancy meeting you here! 好開心你嚟到呢度！很高兴你来到这里！</span></p>
+        <strong>Hello <span lang="zh-Hant">哈囉</span> <span lang="zh-Hans">您好</span></strong>
+        <p><span>This is the Personal Website of Kaiting Wang. <span lang="yue-Hant">呢個係王愷霆嘅個人網站嚟㗎。</span><span lang="zh-Hans">这是王恺霆的个人网页。</span></span> <span>Fancy meeting you here! <span lang="yue-Hant">好開心你嚟到呢度！</span><span lang="zh-Hans">很高兴你来到这里！</span></span></p>
       </div>
     </header>
 
-    <!-- Spotify -->
-    <div class="spotify-wrapper">
-      <iframe title="Spotify" src="https://open.spotify.com/embed/track/3qFJpsQaOGkea5MLxbk9Jc?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    <div class="music">
+      <a href="https://music.apple.com/ca/song/1735659500" target="_blank" rel="noopener noreferrer">Apple Music</a>
+      <iframe
+        title="Kiri T — 至少做一件離譜的事 · Apple Music"
+        src="https://embed.music.apple.com/us/album/%E8%87%B3%E5%B0%91%E5%81%9A%E4%B8%80%E4%BB%B6%E9%9B%A2%E8%AD%9C%E7%9A%84%E4%BA%8B/1735659498?i=1735659500&amp;itscg=30200&amp;itsct=music_box_player&amp;ls=1&amp;app=music&amp;mttnsubad=1735659500&amp;theme=auto"
+        height="175" allow="autoplay; encrypted-media; fullscreen; clipboard-write"
+        sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
+        loading="lazy"></iframe>
     </div>
 
     <section id="education">
-      <h2>Education <small>教育背景</small></h2>
-      <div class="card">
-        <p><time>2020.09 – 2024.06</time> <strong>China University of Petroleum-Beijing, China</strong>
-        Bachelor of Engineering (BEng) in Machine Design, Manufacturing and Automation</p>
-      </div>
-
-      <div class="card">
-        <p><time>2024.08 – 2025.11</time> <strong>City University of Hong Kong (CityU), Hong Kong</strong>
-        Master of Science (MSc) in Mechanical Engineering with Distinction<br>
-        Research direction: Supercapacitors, Two-dimensional Materials, MXenes.</p>
-      </div>
-
-      <div class="card">
-        <p><time>2025.09 – 2029</time> <strong>Western University (The University of Western Ontario), Canada</strong>
-        Doctor of Philosophy (PhD) Student in Mechanical and Materials Engineering<br>
-        Research direction: Development of Micro and Nano-structured Electrode Materials for Smart Textile Applications.</p>
+      <h2>Education <small lang="zh-Hans">教育背景</small></h2>
+      <div>
+        {% for entry in site.data.education %}
+        <div class="card">
+          <p><span class="dates">{{ entry.dates | escape }}</span> <strong>{{ entry.school | escape }}</strong>
+          {{ entry.degree | escape }}{% if entry.research and entry.research != "" %}<br>
+          {{ entry.research | escape }}{% endif %}</p>
+        </div>
+        {% endfor %}
       </div>
     </section>
 
     <section id="contact">
-      <h2>Contact <small>联络资料</small></h2>
-      <div class="contact-card-box">
+      <h2>Contact <small lang="zh-Hans">联络资料</small></h2>
+      <!-- WeChat, LinkedIn, Google Scholar and ORCID paths from Simple Icons (CC0). -->
+      <div class="contact-list">
         <div class="contact-item">
-
-          <a href="mailto:kai-ting.wang@outlook.com">kai-ting.wang@outlook.com</a>
+          {% include icons/email.svg %}
+          <div><a href="mailto:kai-ting.wang@outlook.com">kai-ting.wang@outlook.com</a></div>
         </div>
 
         <div class="contact-item">
-
-          <span>WeChat 微信 ID: wktwkt123</span>
+          {% include icons/wechat.svg %}
+          <div><span>WeChat 微信 ID: wktwkt123</span></div>
         </div>
 
         <div class="contact-item">
-
-          Instagram: <a href="https://www.instagram.com/kitty_exodus?igsh=OTZhOHdkc3Q2aXBo&utm_source=qr" target="_blank" rel="noopener noreferrer">kitty_exodus</a>
+          {% include icons/instagram.svg %}
+          <div>Instagram: <a href="https://www.instagram.com/kitty_exodus?igsh=OTZhOHdkc3Q2aXBo&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">kitty_exodus</a></div>
         </div>
 
         <div class="contact-item">
-
-          <a href="https://www.linkedin.com/in/kaiting-wang-417088344" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          {% include icons/linkedin.svg %}
+          <div><a href="https://www.linkedin.com/in/kaiting-wang-417088344" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
         </div>
 
         <div class="contact-item">
-
-          <span>Google Scholar</span>
-          <a href="https://scholar.google.com.hk/citations?user=wmP9ShkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Profile</a>
+          {% include icons/google-scholar.svg %}
+          <div><span>Google Scholar</span> <a href="https://scholar.google.com.hk/citations?user=wmP9ShkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Profile</a></div>
         </div>
 
         <div class="contact-item">
-          <span>ORCID</span>
-          <a id="cy-effective-orcid-url"
+          {% include icons/orcid.svg %}
+          <div><span>ORCID</span> <a class="research-id" id="cy-effective-orcid-url"
              href="https://orcid.org/0009-0003-2399-0844"
              target="orcid.widget"
-             rel="me noopener noreferrer">
-
-             https://orcid.org/0009-0003-2399-0844
-          </a>
+             rel="me noopener noreferrer">https://orcid.org/<wbr>0009-0003-2399-0844</a></div>
         </div>
 
         <div class="contact-item">
-          Web of Science ResearcherID: <a href="https://www.webofscience.com/wos/author/record/MTD-6721-2025" target="_blank" rel="noopener noreferrer">MTD-6721-2025</a>
+          {% include icons/web-of-science.svg %}
+          <div>Web of Science ResearcherID: <a class="research-id" href="https://www.webofscience.com/wos/author/record/MTD-6721-2025" target="_blank" rel="noopener noreferrer">MTD-6721-2025</a></div>
         </div>
       </div>
     </section>
 
     <section id="publications">
-      <h2>Publications <small>学术著作</small></h2>
-      <div class="card">
-        <p>Wang, K., Hussain, I., Singh, K., & Zhang, K. (2025). <strong>Fabrication of MXene films through various techniques: a mini review.</strong> Nanoscale, 17(26), 15676-15689.
-        <a href="https://doi.org/10.1039/D5NR01272D" target="_blank" rel="noopener noreferrer">https://doi.org/10.1039/D5NR01272D</a></p>
-      </div>
-
-      <div class="card">
-        <p>Hussain, I., Tamang, T. L., Islam, M. N., Wang, K., Singh, K., Baek, K. H., ... & Zhang, K. (2026). <strong>Stretchable MXenes for Supercapacitors: A Review.</strong> The Chemical Record, 26(5), e202500199.
-        <a href="https://doi.org/10.1002/tcr.202500199" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/tcr.202500199</a></p>
-      </div>
-
-      <div class="card">
-        <p>Wang, K., Qi, E., Song, X., Ghamarinia, M., Quiquero, D., Zhao, Y., & Shi, H. H. (2026). <strong>Zinc-Ion Batteries Beyond the Lab: Recent Progress on Cold-Climate Operation and Real-World Feasibility.</strong> ACS Applied Energy Materials, 9(7), 3664–3689.
-        <a href="https://doi.org/10.1021/acsaem.5c03959" target="_blank" rel="noopener noreferrer">https://doi.org/10.1021/acsaem.5c03959</a></p>
-      </div>
-
-      <div class="card">
-        <p>Quiquero, D., Noroozi, R., Wang, K., Conliffe, R., & Shi, H. H. (2026). <strong>Evolving Beyond Nature: AI-Driven Rapid Advancements of Bio-Inspired Electronic Skin.</strong> ACS Applied Materials & Interfaces, 18(13), 18625-18657.
-        <a href="https://doi.org/10.1021/acsami.5c24192" target="_blank" rel="noopener noreferrer">https://doi.org/10.1021/acsami.5c24192</a></p>
+      <h2>Publications <small lang="zh-Hans">学术著作</small></h2>
+      <div>
+        {% for paper in site.data.publications %}
+        <div class="card">
+          <p>{{ paper.authors_and_year | escape }} <strong>{{ paper.title | escape }}</strong> {{ paper.journal | escape }}
+          <a href="https://doi.org/{{ paper.doi | escape }}" target="_blank" rel="noopener noreferrer">https://doi.org/{{ paper.doi | escape }}</a></p>
+        </div>
+        {% endfor %}
       </div>
     </section>
 
     <section id="honors">
-      <h2>Honors & Awards <small>荣誉及奖项</small></h2>
-      <div class="card">
-        <ul>
-          <li>China University of Petroleum-Beijing Merit Student & Scholarship, 2021, 2023.</li>
-          <li>Provincial First Prize in the National College Student Financial Challenge, 2022.</li>
-          <li>Prize in National “Jing Diao Cup” Graduation Design Competition, 2024.</li>
-          <li>Be Invited to Global University Presidents & Leaders Summit, 2024.</li>
-          <li>Dr. & Mrs. YEUNG Kin Man Scholarship ($100,000 HKD), 2025</li>
-        </ul>
+      <h2>Honors &amp; Awards <small lang="zh-Hans">荣誉及奖项</small></h2>
+      <div>
+        <div class="card">
+          <ul>
+            {% for award in site.data.honors %}
+            <li>{{ award | escape }}</li>
+            {% endfor %}
+          </ul>
+        </div>
       </div>
     </section>
 
     <details>
-      <summary>The Kaiting Wang Chronicle <small>年代记</small></summary>
-      <div class="chronology-content" id="chronology-content">
-2001, Born
-On the evening of Tuesday, October 2nd (August 16th in the Chinese lunar calendar), a baby boy was born in Beijing, China.
-
-2008, Age 7
-In September, he entered Gonghua Central Primary School (巩华中心小学) in Changping District, Beijing.
-
-2014, Age 13
-He began attending Wenhui Middle School (北京市文汇中学) in Dongcheng District, Beijing. His homeroom teacher was Mrs. CHEN Jian.
-
-2017, Age 16
-He was admitted to Beijing No.5 High School (北京市第五中学). His homeroom teacher was Mr. YANG Zheng.
-
-2020, Age 19
-He was admitted to China University of Petroleum-Beijing (中国石油大学（北京）). A year later, he chose his path in Machine Design, Manufacturing and Automation.
-
-2024, Age 23
-Guided by Distinguished Associate Professor WANG Tun, his undergraduate thesis titled "Research and Design of Water-Cooling System for Directly Driven Top-Drive Main Bearing" won a national award and he obtained a Bachelor of Engineering (BEng) degree. Later that year, he enrolled in the Mechanical Engineering program at City University of Hong Kong (香港城市大學). His research focused on the application of MXene materials in supercapacitors, under the supervision of Prof. ZHANG Kaili and Dr. HUSSAIN Iftikhar.
-
-2025, Age 24
-He graduated from City University of Hong Kong with a Master of Science (MSc) in Mechanical Engineering with Distinction, honored by the Dr. & Mrs. Yeung Kin Man Scholarship. That fall, he enrolled at Western University (University of Western Ontario), London, ON, Canada, to pursue a PhD in Mechanical and Materials Engineering under the supervision of Prof. HaoTian Harvey Shi. His research focuses on the Development of 2D materials and smart architecture for sensing.
-      </div>
+      <summary><span>The Kaiting Wang Chronicle <small lang="zh-Hans">年代记</small></span></summary>
+      <dl class="chronology-content" id="chronology-content">
+        {% for entry in site.data.chronicle %}
+        <dt>{{ entry.heading | escape }}</dt>
+        <dd>{{ entry.text | escape }}</dd>
+        {% endfor %}
+      </dl>
     </details>
 
     <footer>
