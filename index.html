@@ -218,7 +218,7 @@ layout: null
       <dl id="chronology-content">
         {% for entry in site.data.chronicle %}
         <dt>{{ entry.heading | escape }}</dt>
-        <dd>{{ entry.text | escape }}</dd>
+        <dd>{{ entry.text | escape | markdownify }}</dd>
         {% endfor %}
       </dl>
     </details>
