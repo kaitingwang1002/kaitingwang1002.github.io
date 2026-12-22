@@ -327,6 +327,13 @@ h3 + p { margin-top: .95rem; }
 .paper p { max-width: 70ch; }
 .journal { margin-top: .4em; color: var(--muted); }
 .paper .doi { display: inline-block; max-width: 100%; padding-block: .65rem .2rem; font-size: .9375rem; }
+.more-publications {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.5rem;
+  color: var(--muted);
+  text-wrap: balance;
+}
+.more-publications a { white-space: nowrap; }
 #honors ul { padding: 0; list-style: none; }
 #honors li {
   padding-block: 1.3rem;
