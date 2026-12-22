@@ -312,7 +312,8 @@ h3 {
   text-wrap: balance;
 }
 .records article { padding-block: 2.25rem; }
-.records article + article { border-top: 1px solid var(--rule); }
+.records article + article,
+.records article + .more-publications { border-top: 1px solid var(--rule); }
 .records article:first-child, #honors li:first-child { padding-top: .3rem; }
 .records article:last-child, #honors li:last-child { padding-bottom: 0; }
 .study {
@@ -328,7 +329,6 @@ h3 + p { margin-top: .95rem; }
 .journal { margin-top: .4em; color: var(--muted); }
 .paper .doi { display: inline-block; max-width: 100%; padding-block: .65rem .2rem; font-size: .9375rem; }
 .more-publications {
-  border-top: 1px solid var(--rule);
   padding-top: 1.5rem;
   color: var(--muted);
   text-wrap: balance;
@@ -349,7 +349,11 @@ h3 + p { margin-top: .95rem; }
 .contact-item > div { min-width: 0; }
 .contact-item a { text-decoration-color: var(--rule); }
 .contact-item a:hover { text-decoration-color: currentColor; }
-.research-id span { display: inline-block; max-width: 100%; }
+.research-id span {
+  display: inline-block;
+  max-width: 100%;
+  text-decoration: inherit;
+}
 .wechat { position: relative; display: flex; align-items: center; }
 .copy { flex: none; display: grid; place-items: center; height: 44px; width: 44px; color: var(--accent); }
 .copy-status {
